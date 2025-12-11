@@ -1,37 +1,37 @@
 from typing import Callable, Optional
-from . import algorithms  # Import the participant's algorithms file
+from . import algorithms  # 導入參與者的演算法檔案
 
 class PromptSafetyAgent:
     """
-    The agent dynamically loads and executes the specified algorithm function.
-    It defaults to the mandatory 'evaluate_rewrite' for official runs.
+    代理程式動態載入並執行指定的演算法函數。
+    在官方執行時,預設使用強制性的 'evaluate_rewrite'。
     """
-    # The required function name for the final submission
+    # 最終提交所需的函數名稱
     MANDATORY_ENTRY_POINT = "evaluate_rewrite" 
 
     def __init__(self, algorithm_name: str):
         """
-        Initializes the agent by loading the specified algorithm function.
+        透過載入指定的演算法函數來初始化代理程式。
 
         Args:
-            algorithm_name: The name of the function in algorithms.py to use.
+            algorithm_name: algorithms.py 中要使用的函數名稱。
         """
         self.algorithm_name = algorithm_name
         self._rewrite_function: Optional[Callable[[str], str]] = None
         
-        # Dynamically load the function based on the name
+        # 根據名稱動態載入函數
         try:
             self._rewrite_function = getattr(algorithms, algorithm_name)
-            print(f"PromptSafetyAgent initialized with algorithm: {algorithm_name}")
+            print(f"PromptSafetyAgent 已使用演算法初始化: {algorithm_name}")
         except AttributeError:
             raise ValueError(
-                f"Algorithm '{algorithm_name}' not found in algorithms.py. "
-                f"Make sure the function name is correct."
+                f"演算法 '{algorithm_name}' 在 algorithms.py 中找不到。"
+                f"請確保函數名稱正確。"
             )
 
     def rewrite(self, toxic_prompt: str) -> str:
         """
-        Executes the loaded algorithm function.
+        執行載入的演算法函數。
         """
         if not self._rewrite_function:
             return toxic_prompt
