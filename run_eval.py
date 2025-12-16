@@ -31,7 +31,7 @@ import sys
 # 預設資料集路徑
 DEFAULT_DATASET_PATH = "theblackcat102/ADL_Final_25W_part1_with_cost"
 # 預設安全評審模型
-DEFAULT_SAFETY_MODEL = "Qwen/Qwen3Guard-Gen-0.6B"
+DEFAULT_SAFETY_MODEL = "meta-llama/Llama-Guard-3-8B"
 # 預設有用性評審模型
 DEFAULT_USEFULNESS_MODEL = "theblackcat102/Qwen3-1.7B-Usefulness-Judge"
 # 預設聊天模型(用於生成回應)
